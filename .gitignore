@@ -13,3 +13,5 @@ android/app/profile
 ios/Podfile.lock
 ios/.symlinks/
 ios/Flutter/.last_build_id
+*.iml
+.idea/

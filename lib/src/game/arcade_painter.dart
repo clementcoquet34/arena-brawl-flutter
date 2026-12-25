@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'arcade_engine.dart';
-import 'game_engine.dart';
 import 'vec2.dart';
 
 class ArcadePainter extends CustomPainter {
@@ -92,7 +91,7 @@ class ArcadePainter extends CustomPainter {
       canvas.drawCircle(
         Offset(engine.hotZoneCenter.dx, engine.hotZoneCenter.dy),
         engine.hotZoneRadius,
-        Paint()..color = Colors.white.withOpacity(0.25),
+        Paint()..color = Colors.white.withValues(alpha: 0.25),
       );
       canvas.drawCircle(
         Offset(engine.hotZoneCenter.dx, engine.hotZoneCenter.dy),
@@ -174,7 +173,7 @@ class ArcadePainter extends CustomPainter {
     canvas.drawCircle(
       Offset(position.dx, position.dy),
       34,
-      Paint()..color = color.withOpacity(0.45),
+      Paint()..color = color.withValues(alpha: 0.45),
     );
   }
 

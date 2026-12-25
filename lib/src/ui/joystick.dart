@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../game/vec2.dart';
@@ -28,8 +30,11 @@ class _JoystickState extends State<Joystick> {
   void _update(Offset localPosition) {
     final center = const Offset(size / 2, size / 2);
     final difference = localPosition - center;
-    final clamped = difference.length > radius
-        ? difference / difference.length * radius
+    final differenceLength = math.sqrt(
+      difference.dx * difference.dx + difference.dy * difference.dy,
+    );
+    final clamped = differenceLength > radius
+        ? difference / differenceLength * radius
         : difference;
     setState(() => _offset = clamped);
     widget.onChanged(Vec2(clamped.dx / radius, clamped.dy / radius));
@@ -62,7 +67,7 @@ class _JoystickState extends State<Joystick> {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: widget.color.withOpacity(0.25),
+              color: widget.color.withValues(alpha: 0.25),
               shape: BoxShape.circle,
               border: Border.all(color: widget.color, width: 2),
             ),
@@ -71,7 +76,7 @@ class _JoystickState extends State<Joystick> {
                 offset: _offset,
                 child: CircleAvatar(
                   radius: 20,
-                  backgroundColor: widget.color.withOpacity(0.8),
+                  backgroundColor: widget.color.withValues(alpha: 0.8),
                   child: Icon(widget.icon, color: Colors.white),
                 ),
               ),

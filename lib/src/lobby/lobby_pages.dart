@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Hero;
 
 import '../game/arcade_engine.dart';
 import '../game/arcade_page.dart';

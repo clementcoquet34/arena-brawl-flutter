@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Hero;
 
 import '../game/brawl_ball_page.dart';
 import '../game/survivor_page.dart';
@@ -81,7 +81,7 @@ class _LobbyPageState extends State<LobbyPage> {
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _pageIndex >= 4 ? _pageIndex - 4 : 3,
-            onTap: (index) {
+            onDestinationSelected: (index) {
               if (index == 3) {
                 _playBrawlBall();
               } else {
@@ -114,6 +114,10 @@ class _LobbyPageState extends State<LobbyPage> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Center(
+          child: Image.asset('assets/app_icon.png', width: 96, height: 96),
+        ),
+        const SizedBox(height: 16),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(24),

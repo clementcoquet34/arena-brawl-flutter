@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Hero;
 
 import '../lobby/hero.dart';
 
@@ -48,7 +48,7 @@ class HeroAvatarPainter extends CustomPainter {
     canvas.drawCircle(
       const Offset(50, 50),
       48,
-      Paint()..color = shirt.withOpacity(0.18),
+      Paint()..color = shirt.withValues(alpha: 0.18),
     );
 
     final pants = Paint()..color = const Color(0xFF263238);
